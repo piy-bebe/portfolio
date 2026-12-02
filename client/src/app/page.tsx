@@ -1,9 +1,7 @@
+import { getCases } from '@/lib/api';
+
 export default async function Home() {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/health`, {
-    cache: 'no-store',
-  });
+  const cases = await getCases();
 
-  const data = await res.json();
-
-  return <pre>{JSON.stringify(data)}</pre>;
+  return <pre>{JSON.stringify(cases, null, 2)}</pre>;
 }
