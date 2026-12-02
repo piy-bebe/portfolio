@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           Int    @id @default(autoincrement())
+  email        String @unique
+  passwordHash String
+}
+
+model Case {
+  id               Int         @id @default(autoincrement())
+  slug             String      @unique
+  title            String
+  shortDescription String
+  coverImage       String?
+  year             Int?
+  role             String?
+  tags             String[]
+  order            Int         @default(0)
+  isPublished      Boolean     @default(false)
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+  blocks           CaseBlock[]
+}
+
+enum BlockType {
+  text
+  image
+  gallery
+  heading
+  quote
+  video
+  section
+}
+
+model CaseBlock {
+  id     Int       @id @default(autoincrement())
+  caseId Int
+  case   Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  type   BlockType
+  data   Json
+  order  Int
+
+  @@index([caseId, order])
+}
