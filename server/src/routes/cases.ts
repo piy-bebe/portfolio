@@ -20,3 +20,19 @@ casesRouter.get('/', async (_req, res) => {
 
   res.json(cases);
 });
+
+casesRouter.get('/:slug', async (req, res) => {
+  const found = await prisma.case.findFirst({
+    where: { slug: req.params.slug, isPublished: true },
+    include: {
+      blocks: { orderBy: { order: 'asc' } },
+    },
+  });
+
+  if (!found) {
+    res.status(404).json({ error: 'Case not found' });
+    return;
+  }
+
+  res.json(found);
+});
