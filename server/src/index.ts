@@ -2,12 +2,16 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import { casesRouter } from './routes/cases';
+import cookieParser from 'cookie-parser';
+import { authRouter } from './routes/auth';
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
 
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
+app.use(cookieParser());
+app.use('/api/auth', authRouter);
 
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
