@@ -20,5 +20,5 @@ app.get('/api/health', (_req, res) => {
 app.use('/api/cases', casesRouter);
 
 app.listen(port, () => {
-  console.log(`Server running on https://localhost:${port}`);
+  console.log(`Server running on http://localhost:${port}`);
 });
