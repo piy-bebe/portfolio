@@ -4,11 +4,10 @@ import jwt from 'jsonwebtoken';
 import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma';
+import { COOKIE_NAME, COOKIE_MAX_AGE_MS, getCookieOptions, getJwtSecret } from '../lib/auth';
+import { requireAuth } from '../middleware/requireAuth';
 
 export const authRouter = Router();
-
-const COOKIE_NAME = 'admin_token';
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 const DUMMY_HASH = bcrypt.hashSync('dummy-password', 10);
 
@@ -47,12 +46,27 @@ authRouter.post('/login', loginLimiter, async (req, res) => {
   const token = jwt.sign({ sub: String(admin.id) }, secret, { expiresIn: '7d' });
 
   res.cookie(COOKIE_NAME, token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'lax',
-    maxAge: WEEK_MS,
-    path: '/',
+    ...getCookieOptions(),
+    maxAge: COOKIE_MAX_AGE_MS,
   });
 
+  return res.json({ ok: true });
+});
+
+authRouter.get('/me', requireAuth, async (_req, res) => {
+  const admin = await prisma.admin.findUnique({
+    where: { id: Number(res.locals.adminId) },
+    select: { id: true, email: true },
+  });
+
+  if (!admin) {
+    return res.status(401).json({ error: 'Не авторизован' });
+  }
+
+  return res.json(admin);
+});
+
+authRouter.post('/logout', (_req, res) => {
+  res.clearCookie(COOKIE_NAME, getCookieOptions());
   return res.json({ ok: true });
 });
