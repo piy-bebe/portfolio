@@ -6,10 +6,9 @@ import { requireAuth } from '../middleware/requireAuth';
 
 const router = Router();
 
-// Весь роутер закрыт: любой эндпоинт ниже требует валидную cookie
 router.use(requireAuth);
 
-const createCaseSchema = z.object({
+const caseFields = z.object({
   slug: z
     .string()
     .trim()
@@ -30,29 +29,63 @@ const createCaseSchema = z.object({
   isPublished: z.boolean().default(false),
 });
 
-// GET /api/admin/cases: все кейсы, включая черновики
+const createCaseSchema = caseFields.extend({
+  tags: caseFields.shape.tags.default([]),
+  isPublished: caseFields.shape.isPublished.default(false),
+});
+
+const updateCaseSchema = caseFields.partial().refine((data) => Object.keys(data).length > 0, {
+  message: 'Нужно передать хотя бы одно поле',
+});
+
+const idParamSchema = z.coerce.number().int().positive();
+
+const listSelect = {
+  id: true,
+  slug: true,
+  title: true,
+  shortDescription: true,
+  coverImage: true,
+  year: true,
+  role: true,
+  tags: true,
+  order: true,
+  isPublished: true,
+  createdAt: true,
+  updateAt: true,
+} as const;
+
+function isPrismaError(e: unknown, code: string): boolean {
+  return e instanceof Prisma.PrismaClientKnownRequestError && e.code === code;
+}
+
 router.get('/', async (_req, res) => {
   const cases = await prisma.case.findMany({
     orderBy: { order: 'asc' },
-    select: {
-      id: true,
-      slug: true,
-      title: true,
-      shortDescription: true,
-      coverImage: true,
-      year: true,
-      role: true,
-      tags: true,
-      order: true,
-      isPublished: true,
-      createdAt: true,
-      updatedAt: true,
-    },
+    select: listSelect,
   });
   res.json(cases);
 });
 
-// POST /api/admin/cases: создать кейс (в конец списка)
+router.get('/:id', async (req, res) => {
+  const id = idParamSchema.safeParse(req.params.id);
+  if (!id.success) {
+    res.status(400).json({ error: 'Некорректный id' });
+    return;
+  }
+
+  const found = await prisma.case.findUnique({
+    where: { id: id.data },
+    include: { blocks: { orderBy: { order: 'asc' } } },
+  });
+
+  if (!found) {
+    res.status(404).json({ error: 'Кейс не найден' });
+    return;
+  }
+  res.json(found);
+});
+
 router.post('/', async (req, res) => {
   const parsed = createCaseSchema.safeParse(req.body);
   if (!parsed.success) {
@@ -74,6 +107,42 @@ router.post('/', async (req, res) => {
   } catch (e) {
     // P2002: нарушение unique (slug уже занят)
     if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === 'P2002') {
+      res.status(409).json({ error: 'Кейс с таким slug уже существует' });
+      return;
+    }
+    throw e;
+  }
+});
+
+router.patch('/:id', async (req, res) => {
+  const id = idParamSchema.safeParse(req.params.id);
+  if (!id.success) {
+    res.status(400).json({ error: 'Некорректный id' });
+    return;
+  }
+
+  const parsed = updateCaseSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({
+      error: 'Некорректные данные',
+      details: parsed.error.flatten(),
+    });
+
+    return;
+  }
+
+  try {
+    const updated = await prisma.case.update({
+      where: { id: id.data },
+      data: parsed.data,
+    });
+
+    res.json(updated);
+  } catch (e) {
+    if (isPrismaError(e, 'P2025')) {
+      res.status(404).json({ error: 'Кейс не найден' });
+    }
+    if (isPrismaError(e, 'P2002')) {
       res.status(409).json({ error: 'Кейс с таким slug уже существует' });
       return;
     }
