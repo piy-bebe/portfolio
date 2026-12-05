@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma';
 import { requireAuth } from '../middleware/requireAuth';
+import { deleteFile } from '../lib/storage';
 
 const router = Router();
 
@@ -21,6 +22,7 @@ const caseFields = z.object({
     .string()
     .max(500)
     .regex(/^\/uploads\//, 'Путь должен начинаться с /uploads/')
+    .refine((p) => !p.includes('..'), 'Недопустимый путь')
     .nullable()
     .optional(),
   year: z.number().int().min(1990).max(2100).nullable().optional(),
@@ -52,7 +54,7 @@ const listSelect = {
   order: true,
   isPublished: true,
   createdAt: true,
-  updateAt: true,
+  updatedAt: true,
 } as const;
 
 function isPrismaError(e: unknown, code: string): boolean {
@@ -150,4 +152,31 @@ router.patch('/:id', async (req, res) => {
   }
 });
 
+router.delete('/:id', async (req, res) => {
+  const id = idParamSchema.safeParse(req.params.id);
+  if (!id.success) {
+    res.status(400).json({ error: 'Некорректный id' });
+    return;
+  }
+
+  try {
+    const deleted = await prisma.case.delete({ where: { id: id.data } });
+
+    if (deleted.coverImage) {
+      try {
+        await deleteFile(deleted.coverImage);
+      } catch (err) {
+        console.error('Не удалось удалить файл обложки:', err);
+      }
+    }
+
+    res.status(204).send();
+  } catch (e) {
+    if (isPrismaError(e, 'P2025')) {
+      res.status(404).json({ error: 'Кейс не найден' });
+      return;
+    }
+    throw e;
+  }
+});
 export default router;
