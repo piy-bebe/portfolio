@@ -4,6 +4,7 @@ import cors from 'cors';
 import { casesRouter } from './routes/cases';
 import cookieParser from 'cookie-parser';
 import { authRouter } from './routes/auth';
+import adminCasesRouter from './routes/adminCases';
 
 const app = express();
 const port = Number(process.env.PORT) || 4000;
@@ -18,6 +19,7 @@ app.get('/api/health', (_req, res) => {
 });
 
 app.use('/api/cases', casesRouter);
+app.use('/api/admin/cases', adminCasesRouter);
 
 app.listen(port, () => {
   console.log(`Server running on http://localhost:${port}`);
