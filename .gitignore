@@ -7,3 +7,4 @@ dist/
 .DB_Store
 cookies.txt
 body.json
+login.json

@@ -42,6 +42,13 @@ const updateCaseSchema = caseFields.partial().refine((data) => Object.keys(data)
 
 const idParamSchema = z.coerce.number().int().positive();
 
+const reorderSchema = z.object({
+  ids: z
+    .array(z.number().int().positive())
+    .min(1)
+    .refine((ids) => new Set(ids).size === ids.length, 'id не должен повторяться'),
+});
+
 const listSelect = {
   id: true,
   slug: true,
@@ -67,6 +74,30 @@ router.get('/', async (_req, res) => {
     select: listSelect,
   });
   res.json(cases);
+});
+
+router.patch('/reorder', async (req, res) => {
+  const parsed = reorderSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({
+      error: 'Некорректные данные',
+      details: parsed.error.flatten(),
+    });
+    return;
+  }
+
+  const { ids } = parsed.data;
+  const existing = await prisma.case.findMany({ select: { id: true } });
+  const sameSet = existing.length === ids.length && existing.every((c) => ids.includes(c.id));
+
+  if (!sameSet) {
+    res.status(400).json({ error: 'Список id не совпадает с набором кейсов' });
+    return;
+  }
+
+  await prisma.$transaction(ids.map((id, index) => prisma.case.update({ where: { id }, data: { order: index } })));
+
+  res.status(204).send();
 });
 
 router.get('/:id', async (req, res) => {
