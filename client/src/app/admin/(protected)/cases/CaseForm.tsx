@@ -1,0 +1,117 @@
+'use client';
+
+import { useState, type SyntheticEvent } from 'react';
+import { useRouter } from 'next/navigation';
+import type { AdminCaseDetails } from '@/lib/adminTypes';
+import styles from './CaseForm.module.scss';
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000';
+
+type Props = { initial?: AdminCaseDetails };
+
+export default function CaseForm({ initial }: Props) {
+  const router = useRouter();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+
+  async function handleSubmit(e: SyntheticEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setSaving(true);
+    setError(null);
+    setSaved(false);
+
+    const form = new FormData(e.currentTarget);
+    const yearRaw = String(form.get('year') ?? '').trim();
+    const roleRaw = String(form.get('role') ?? '').trim();
+
+    const payload = {
+      slug: String(form.get('slug') ?? ''),
+      title: String(form.get('title') ?? ''),
+      shortDescription: String(form.get('shortDescription') ?? ''),
+      year: yearRaw === '' ? null : Number(yearRaw),
+      role: roleRaw === '' ? null : roleRaw,
+      tags: String(form.get('tags') ?? '')
+        .split(',')
+        .map((t) => t.trim())
+        .filter(Boolean),
+      isPublished: form.get('isPublished') === 'on',
+    };
+
+    try {
+      const res = await fetch(`${API_URL}/api/admin/cases${initial ? `/${initial.id}` : ''}`, {
+        method: initial ? 'PATCH' : 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        throw new Error(data?.error ?? `Ошибка ${res.status}`);
+      }
+
+      if (initial) {
+        setSaved(true);
+        router.refresh();
+      } else {
+        router.push(`/admin/cases/${data.id}`);
+      }
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Неизвестная ошибка');
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <label>
+        Название
+        <input name="title" required maxLength={200} defaultValue={initial?.title} />
+      </label>
+      <label>
+        Slug (латиница, цифры, дефисы)
+        <input
+          name="slug"
+          required
+          maxLength={100}
+          pattern="[a-z0-9]+(-[a-z0-9]+)*"
+          defaultValue={initial?.slug}
+        />
+      </label>
+      <label>
+        Краткое описание
+        <textarea
+          name="shortDescription"
+          required
+          maxLength={500}
+          rows={3}
+          defaultValue={initial?.shortDescription}
+        />
+      </label>
+      <label>
+        Год
+        <input name="year" type="number" min={1990} max={2100} defaultValue={initial?.year ?? ''} />
+      </label>
+      <label>
+        Роль
+        <input name="role" maxLength={200} defaultValue={initial?.role ?? ''} />
+      </label>
+      <label>
+        Теги (через запятую)
+        <input name="tags" defaultValue={initial?.tags.join(', ')} />
+      </label>
+      <label className={styles.checkbox}>
+        <input name="isPublished" type="checkbox" defaultChecked={initial?.isPublished} />
+        Опубликован
+      </label>
+
+      {error && <p className={styles.error}>{error}</p>}
+      {saved && <p className={styles.success}>Сохранено</p>}
+
+      <button type="submit" disabled={saving}>
+        {saving ? 'Сохраняю' : initial ? 'Сохранить' : 'Создать'}
+      </button>
+    </form>
+  );
+}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { AdminCaseListItem } from '@/lib/adminTypes';
 import styles from './CasesList.module.scss';
+import Link from 'next/link';
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
@@ -76,7 +77,9 @@ export default function CasesList({ cases }: Props) {
         <tbody>
           {cases.map((item, index) => (
             <tr key={item.id}>
-              <td>{item.title}</td>
+              <td>
+                <Link href={`/admin/cases/${item.id}`}>{item.title}</Link>
+              </td>
               <td>{item.slug}</td>
               <td>{item.isPublished ? 'Опубликован' : 'Черновик'}</td>
               <td className={styles.actions}>
