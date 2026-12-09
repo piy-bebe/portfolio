@@ -8,3 +8,5 @@ dist/
 cookies.txt
 body.json
 login.json
+server/uploads/*
+server/!uploads/.gitkeep

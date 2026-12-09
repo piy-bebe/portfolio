@@ -7,6 +7,9 @@ import { authRouter } from './routes/auth';
 import adminCasesRouter from './routes/adminCases';
 import adminBlocksRouter from './routes/adminBlocks';
 
+import adminUploadsRouter from './routes/adminUploads';
+import { UPLOADS_DIR } from './lib/storage';
+
 const app = express();
 const port = Number(process.env.PORT) || 4000;
 
@@ -19,6 +22,8 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+app.use('/uploads', express.static(UPLOADS_DIR, { maxAge: '30d', immutable: true }));
+app.use('/api/admin/uploads', adminUploadsRouter);
 app.use('/api/cases', casesRouter);
 app.use('/api/admin/cases', adminCasesRouter);
 app.use('/api/admin', adminBlocksRouter);
