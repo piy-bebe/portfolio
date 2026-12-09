@@ -17,6 +17,7 @@ export type AdminCaseDetails = {
   role: string | null;
   tags: string[];
   isPublished: boolean;
+  coverImage: string | null;
 };
 
 export type AdminCaseWithBlocks = AdminCaseDetails & { blocks: CaseBlock[] };
