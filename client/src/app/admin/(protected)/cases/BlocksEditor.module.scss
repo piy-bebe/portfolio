@@ -1,0 +1,58 @@
+.editor {
+  max-width: 720px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  padding: 12px;
+  border: 1px solid #ccc;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.type {
+  font-family: monospace;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.error {
+  color: #b00020;
+}
+
+.success {
+  color: #1b7f3b;
+}

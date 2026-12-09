@@ -1,3 +1,5 @@
+import type { CaseBlock } from './types';
+
 export type AdminCaseListItem = {
   id: number;
   slug: string;
@@ -16,3 +18,5 @@ export type AdminCaseDetails = {
   tags: string[];
   isPublished: boolean;
 };
+
+export type AdminCaseWithBlocks = AdminCaseDetails & { blocks: CaseBlock[] };
