@@ -3,7 +3,7 @@ import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma';
 import { requireAuth } from '../middleware/requireAuth';
-import { deleteFile } from '../lib/storage';
+import { deleteFilesSafe, getBlockFiles, uploadPathSchema } from '../lib/blockFiles';
 
 const router = Router();
 
@@ -18,13 +18,7 @@ const caseFields = z.object({
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Только латиница, цифры и дефисы'),
   title: z.string().trim().min(1).max(200),
   shortDescription: z.string().trim().min(1).max(500),
-  coverImage: z
-    .string()
-    .max(500)
-    .regex(/^\/uploads\//, 'Путь должен начинаться с /uploads/')
-    .refine((p) => !p.includes('..'), 'Недопустимый путь')
-    .nullable()
-    .optional(),
+  coverImage: uploadPathSchema.nullable().optional(),
   year: z.number().int().min(1990).max(2100).nullable().optional(),
   role: z.string().trim().max(200).nullable().optional(),
   tags: z.array(z.string().trim().min(1).max(50)).max(20).default([]),
@@ -164,16 +158,28 @@ router.patch('/:id', async (req, res) => {
     return;
   }
 
+  // Старая обложка нужна, чтобы удалить файл при замене или очистке
+  const old = await prisma.case.findUnique({ where: { id: id.data }, select: { coverImage: true } });
+  if (!old) {
+    res.status(404).json({ error: 'Кейс не найден' });
+    return;
+  }
+
   try {
     const updated = await prisma.case.update({
       where: { id: id.data },
       data: parsed.data,
     });
 
+    if (old.coverImage && old.coverImage !== updated.coverImage) {
+      await deleteFilesSafe([old.coverImage]);
+    }
+
     res.json(updated);
   } catch (e) {
     if (isPrismaError(e, 'P2025')) {
       res.status(404).json({ error: 'Кейс не найден' });
+      return;
     }
     if (isPrismaError(e, 'P2002')) {
       res.status(409).json({ error: 'Кейс с таким slug уже существует' });
@@ -190,18 +196,18 @@ router.delete('/:id', async (req, res) => {
     return;
   }
 
+  // Читаем блоки ДО удаления: cascade сотрёт их из БД вместе с кейсом
+  const existing = await prisma.case.findUnique({
+    where: { id: id.data },
+    include: { blocks: true },
+  });
+  if (!existing) {
+    res.status(404).json({ error: 'Кейс не найден' });
+    return;
+  }
+
   try {
-    const deleted = await prisma.case.delete({ where: { id: id.data } });
-
-    if (deleted.coverImage) {
-      try {
-        await deleteFile(deleted.coverImage);
-      } catch (err) {
-        console.error('Не удалось удалить файл обложки:', err);
-      }
-    }
-
-    res.status(204).send();
+    await prisma.case.delete({ where: { id: id.data } });
   } catch (e) {
     if (isPrismaError(e, 'P2025')) {
       res.status(404).json({ error: 'Кейс не найден' });
@@ -209,5 +215,13 @@ router.delete('/:id', async (req, res) => {
     }
     throw e;
   }
+
+  const files = [existing.coverImage, ...existing.blocks.flatMap((b) => getBlockFiles(b.type, b.data))].filter(
+    (p): p is string => Boolean(p),
+  );
+  await deleteFilesSafe(files);
+
+  res.status(204).send();
 });
+
 export default router;

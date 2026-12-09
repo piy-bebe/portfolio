@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma';
 import { requireAuth } from '../middleware/requireAuth';
+import { deleteFilesSafe, getBlockFiles, uploadPathSchema } from '../lib/blockFiles';
 
 const router = Router();
 router.use(requireAuth);
@@ -25,6 +26,11 @@ function isAllowedVideoUrl(value: string): boolean {
 const requiredText = (max: number) => z.string().trim().min(1).max(max);
 const optionalText = (max: number) => z.string().trim().max(max).optional();
 
+const imageItem = z.object({
+  src: uploadPathSchema,
+  alt: optionalText(200),
+});
+
 const blockDataSchemas = {
   text: z.object({ body: requiredText(20000) }),
   heading: z.object({ text: requiredText(300) }),
@@ -34,6 +40,8 @@ const blockDataSchemas = {
     caption: optionalText(300),
   }),
   section: z.object({ title: requiredText(200), body: requiredText(20000) }),
+  image: imageItem,
+  gallery: z.object({ images: z.array(imageItem).max(30) }),
 };
 
 type EditableType = keyof typeof blockDataSchemas;
@@ -43,7 +51,7 @@ function isEditableType(value: string): value is EditableType {
 }
 
 const createBlockSchema = z.object({
-  type: z.enum(['text', 'heading', 'quote', 'video', 'section']),
+  type: z.enum(['text', 'heading', 'quote', 'video', 'section', 'image', 'gallery']),
   data: z.unknown(),
 });
 
@@ -166,6 +174,12 @@ router.patch('/blocks/:blockId', async (req, res) => {
     where: { id: block.id },
     data: { data: data.data as Prisma.InputJsonObject },
   });
+
+  // Файлы, которых в новых данных больше нет (замена картинки, удаление из галереи)
+  const before = getBlockFiles(block.type, block.data);
+  const after = new Set(getBlockFiles(updated.type, updated.data));
+  await deleteFilesSafe(before.filter((p) => !after.has(p)));
+
   res.json(updated);
 });
 
@@ -177,7 +191,9 @@ router.delete('/blocks/:blockId', async (req, res) => {
   }
 
   try {
-    await prisma.caseBlock.delete({ where: { id: blockId.data } });
+    // delete возвращает удалённую запись, отдельный findUnique не нужен
+    const deleted = await prisma.caseBlock.delete({ where: { id: blockId.data } });
+    await deleteFilesSafe(getBlockFiles(deleted.type, deleted.data));
     res.status(204).send();
   } catch (e) {
     if (isPrismaError(e, 'P2025')) {
