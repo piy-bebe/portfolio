@@ -56,3 +56,22 @@
 .success {
   color: #1b7f3b;
 }
+
+.thumb {
+  max-width: 200px;
+  height: auto;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.galleryItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

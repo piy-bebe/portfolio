@@ -1,13 +1,14 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import type { CaseBlock } from '@/lib/types';
 import { adminRequest } from '@/lib/adminRequest';
+import { uploadImage } from '@/lib/adminUpload';
 import BlockItem from './BlockItem';
 import styles from './BlocksEditor.module.scss';
 
-type NewBlockType = 'text' | 'heading' | 'quote' | 'video' | 'section';
+type NewBlockType = 'text' | 'heading' | 'quote' | 'video' | 'section' | 'image' | 'gallery';
 
 const TYPE_LABELS: Record<NewBlockType, string> = {
   text: 'Текст',
@@ -15,14 +16,18 @@ const TYPE_LABELS: Record<NewBlockType, string> = {
   quote: 'Цитата',
   video: 'Видео',
   section: 'Секция (заголовок + текст)',
+  image: 'Картинка',
+  gallery: 'Галерея',
 };
 
-const DEFAULT_DATA: Record<NewBlockType, object> = {
+// image здесь нет: его нельзя создать без файла, см. addImage
+const DEFAULT_DATA: Record<Exclude<NewBlockType, 'image'>, object> = {
   text: { body: 'Новый текст' },
   heading: { text: 'Новый заголовок' },
   quote: { text: 'Цитата' },
   video: { url: 'https://www.youtube.com/' },
   section: { title: 'Новая секция', body: 'Текст секции' },
+  gallery: { images: [] },
 };
 
 type Props = { caseId: number; blocks: CaseBlock[] };
@@ -52,12 +57,25 @@ export default function BlocksEditor({ caseId, blocks }: Props) {
   }
 
   function add() {
+    if (newType === 'image') return;
     return run(async () => {
       await adminRequest(`/cases/${caseId}/blocks`, 'POST', {
         type: newType,
         data: DEFAULT_DATA[newType],
       });
     });
+  }
+
+  async function addImage(e: ChangeEvent<HTMLInputElement>) {
+    const input = e.currentTarget; // забираем до await
+    const file = input.files?.[0];
+    if (!file) return;
+
+    await run(async () => {
+      const src = await uploadImage(file);
+      await adminRequest(`/cases/${caseId}/blocks`, 'POST', { type: 'image', data: { src } });
+    });
+    input.value = '';
   }
 
   function save(id: number, data: Record<string, unknown>) {
@@ -115,9 +133,19 @@ export default function BlocksEditor({ caseId, blocks }: Props) {
             </option>
           ))}
         </select>
-        <button type="button" disabled={busy} onClick={add}>
-          + Добавить блок
-        </button>
+
+        {newType === 'image' ? (
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+            disabled={busy}
+            onChange={addImage}
+          />
+        ) : (
+          <button type="button" disabled={busy} onClick={add}>
+            + Добавить блок
+          </button>
+        )}
       </div>
     </section>
   );
