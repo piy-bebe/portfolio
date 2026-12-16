@@ -1,0 +1,16 @@
+.page {
+  max-width: 1200px; // допущение
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.title {
+  margin: 0 0 64px;
+  font-size: 3rem;
+  font-weight: 500;
+}

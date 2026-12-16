@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCase } from '@/lib/api';
+import BlockRenderer from '@/app/cases/BlockRenderer';
+import styles from './page.module.scss';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -23,10 +26,14 @@ export default async function CasePage({ params }: Props) {
   if (!item) notFound();
 
   return (
-    <main>
-      <h1>{item.title}</h1>
-      <p>{item.shortDescription}</p>
-      <pre>{JSON.stringify(item.blocks, null, 2)}</pre>
+    <main className={styles.page}>
+      <Link href="/" className={styles.back}>
+        на главную
+      </Link>
+
+      <h1 className={styles.title}>{item.title}</h1>
+
+      <BlockRenderer blocks={item.blocks} />
     </main>
   );
 }

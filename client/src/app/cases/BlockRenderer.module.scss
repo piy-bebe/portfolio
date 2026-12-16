@@ -1,0 +1,93 @@
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.text,
+.sectionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  font-size: 1.125rem;
+  line-height: 1.5;
+
+  p {
+    margin: 0;
+  }
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr 2fr; // допущение: подпись слева, текст справа
+  gap: 32px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.quote {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.4;
+
+  p {
+    margin: 0;
+  }
+
+  footer {
+    margin-top: 12px;
+    font-size: 1rem;
+    opacity: 0.6;
+  }
+}
+
+.figure {
+  margin: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); // допущение
+  gap: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.video {
+  aspect-ratio: 16 / 9;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+.caption {
+  margin-top: 12px;
+  font-size: 0.875rem;
+  opacity: 0.6;
+}
