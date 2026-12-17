@@ -9,7 +9,7 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <Link href="/" className={styles.logo}>
-        <Image src="/avatar.jpg" alt="" width={52} height={52} className={styles.avatar} />
+        <Image src="/avatar.png" alt="" width={52} height={52} className={styles.avatar} />
         <span>Егор Алеев. Портфолио</span>
       </Link>
 
