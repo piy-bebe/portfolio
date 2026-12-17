@@ -3,27 +3,48 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 24px var(--page-padding);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  padding: 24px var(--page-padding); // допущение: вертикальный отступ
+  font-family: var(--font-geist-sans), Arial, sans-serif; // допущение: в макете Helvetica/Arial
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 24px; // допущение
+    padding: 24px 16px; // допущение
+  }
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #999;
+  color: #999; // допущение: серый с макета на глаз
   font-size: 1rem;
+
+  @media (max-width: 768px) {
+    font-size: 1.25rem; // допущение: скрин 1x
+  }
 }
 
 .avatar {
   border-radius: 50%;
   object-fit: cover;
+
+  @media (max-width: 768px) {
+    width: 60px;
+    height: 60px;
+  }
 }
 
 .nav {
   display: flex;
   align-items: center;
   gap: 38px;
+
+  @media (max-width: 768px) {
+    flex-wrap: wrap; // допущение: на узких экранах ссылки переносятся
+    justify-content: center;
+    gap: 16px 38px;
+  }
 }
 
 .link {
@@ -33,7 +54,11 @@
 
   &:hover .label,
   &:focus-visible .label {
-    border-color: var(--color-accent);
+    border-color: var(--color-accent); // допущение: hover в макете нет
+  }
+
+  @media (max-width: 768px) {
+    gap: 9px;
   }
 }
 
@@ -46,19 +71,14 @@
 }
 
 .label {
-  min-width: 196px;
+  min-width: 196px; // допущение: ширина линии на десктопе
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid #d9d9d9;
   font-size: 0.875rem;
   transition: border-color 0.2s;
 
   @media (max-width: 768px) {
-    min-width: 0;
-  }
-}
-
-.header .nav {
-  @media (max-width: 768px) {
-    gap: 16px;
+    min-width: 0; // на мобильной линия по ширине текста
+    font-size: 1.375rem; // допущение: скрин 1x
   }
 }
