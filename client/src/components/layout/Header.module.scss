@@ -4,25 +4,60 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 24px var(--page-padding);
+  font-family: var(--font-geist-sans), Arial, sans-serif;
 }
 
 .logo {
-  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #999;
+  font-size: 1rem;
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .nav {
   display: flex;
-  gap: 32px; // допущение
+  align-items: center;
+  gap: 38px;
+}
 
-  a {
-    font-size: 0.875rem;
+.link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 
-    &:hover,
-    &:focus-visible {
-      color: var(--color-accent);
-    }
+  &:hover .label,
+  &:focus-visible .label {
+    border-color: var(--color-accent);
   }
+}
 
+.dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.label {
+  min-width: 196px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d9d9d9;
+  font-size: 0.875rem;
+  transition: border-color 0.2s;
+
+  @media (max-width: 768px) {
+    min-width: 0;
+  }
+}
+
+.header .nav {
   @media (max-width: 768px) {
     gap: 16px;
   }

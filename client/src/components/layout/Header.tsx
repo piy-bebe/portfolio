@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import styles from './Header.module.scss';
 
@@ -8,14 +9,19 @@ export default function Header() {
   return (
     <header className={styles.header}>
       <Link href="/" className={styles.logo}>
-        Портфолио проектов Егора Алеева
+        <Image src="/avatar.jpg" alt="" width={52} height={52} className={styles.avatar} />
+        <span>Егор Алеев. Портфолио</span>
       </Link>
 
       <nav className={styles.nav} aria-label="Основная навигация">
-        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer">
-          посмотреть резюме
+        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" className={styles.link}>
+          <span className={styles.dot} aria-hidden="true"></span>
+          <span className={styles.label}>посмотреть резюме</span>
         </a>
-        <a href={CONTACT_URL}>написать мне</a>
+        <a href={CONTACT_URL} className={styles.link}>
+          <span className={styles.dot} aria-hidden="true"></span>
+          <span className={styles.label}>написать мне</span>
+        </a>
       </nav>
     </header>
   );
