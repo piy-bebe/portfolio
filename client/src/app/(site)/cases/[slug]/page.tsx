@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCase } from '@/lib/api';
-import BlockRenderer from '@/app/cases/BlockRenderer';
+import BlockRenderer from '@/app/(site)/cases/BlockRenderer';
 import styles from './page.module.scss';
 
 type Props = { params: Promise<{ slug: string }> };
