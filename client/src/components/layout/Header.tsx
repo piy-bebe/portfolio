@@ -10,7 +10,7 @@ export default function Header() {
     <header className={styles.header}>
       <Link href="/" className={styles.logo}>
         <Image src="/avatar.png" alt="" width={52} height={52} className={styles.avatar} />
-        <span>Егор Алеев. Портфолио</span>
+        <span className={styles.author}>Егор Алеев. Портфолио</span>
       </Link>
 
       <nav className={styles.nav} aria-label="Основная навигация">
