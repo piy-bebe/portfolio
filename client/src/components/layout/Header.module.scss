@@ -3,7 +3,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 24px var(--page-padding); // допущение: вертикальный отступ
+  padding: 18px var(--page-padding); // допущение: вертикальный отступ
   font-family: var(--font-geist-sans), Arial, sans-serif; // допущение: в макете Helvetica/Arial
 
   @media (max-width: 768px) {
