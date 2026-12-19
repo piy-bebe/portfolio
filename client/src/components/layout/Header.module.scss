@@ -38,7 +38,7 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 38px;
+  gap: 40px;
 
   @media (max-width: 768px) {
     flex-wrap: wrap; // допущение: на узких экранах ссылки переносятся
@@ -71,10 +71,9 @@
 }
 
 .label {
-  min-width: 196px; // допущение: ширина линии на десктопе
   padding-bottom: 8px;
   border-bottom: 1px solid #d9d9d9;
-  font-size: 0.875rem;
+  font-size: 1.375rem;
   transition: border-color 0.2s;
 
   @media (max-width: 768px) {
