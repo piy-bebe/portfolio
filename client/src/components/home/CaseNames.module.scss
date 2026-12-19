@@ -1,0 +1,33 @@
+.section {
+  padding: 160px var(--page-padding);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 3.5rem;
+  line-height: 1.2;
+
+  @media (max-width: 768px) {
+    font-size: 2rem;
+  }
+}
+
+.item {
+  display: inline;
+}
+
+.link {
+  transition: opacity 0.2s;
+}
+
+@media (hover: hover) {
+  .list:has(.link:hover) .link:not(:hover) {
+    opacity: 0.3;
+  }
+}
+
+.link:focus-visible {
+  text-decoration: underline;
+}
