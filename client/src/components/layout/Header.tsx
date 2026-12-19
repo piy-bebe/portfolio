@@ -3,7 +3,7 @@ import Link from 'next/link';
 import styles from './Header.module.scss';
 
 const RESUME_URL = '/resume.pdf';
-const CONTACT_URL = 'mailto:egoraleevru@gmail.com';
+const CONTACT_URL = 'https://t.me/egoroneme';
 
 export default function Header() {
   return (
@@ -18,7 +18,7 @@ export default function Header() {
           <span className={styles.dot} aria-hidden="true"></span>
           <span className={styles.label}>посмотреть резюме</span>
         </a>
-        <a href={CONTACT_URL} className={styles.link}>
+        <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer" className={styles.link}>
           <span className={styles.dot} aria-hidden="true"></span>
           <span className={styles.label}>написать мне</span>
         </a>
