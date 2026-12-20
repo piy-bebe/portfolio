@@ -23,13 +23,13 @@ export default function About() {
         <div className={styles.resume}>
           <h2 className={`${styles.title} ${styles.titleResume}`}>
             Резюме{' '}
-            <Link className={styles.download} href="/">
+            <a className={styles.download} href="/resume.pdf" download="Egor-Aleev-Resume.pdf">
               скачать
-            </Link>
+            </a>
           </h2>
-          <Link href="/">
-            <Image src="/resume.png" width={150} height={214} alt="Резюме" />
-          </Link>
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+            <Image src="/resume.png" width={150} height={214} alt="Резюме (PDF)" />
+          </a>
         </div>
         <div className={styles.bottom}>
           <ul className={styles.contacts}>
