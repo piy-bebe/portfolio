@@ -1,0 +1,85 @@
+.about {
+  background-color: #dddddd;
+  color: #151515;
+  display: flex;
+  justify-content: center;
+  padding: 70px 0 40px 0;
+
+  .inner {
+    max-width: 680px;
+  }
+
+  .title,
+  titleResume {
+    font-size: 1.25rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    margin: 0;
+    margin-bottom: 30px;
+
+    &::after {
+      content: '';
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--color-dot);
+      vertical-align: 3px;
+      margin-left: 9px;
+    }
+  }
+
+  .text {
+    font-size: 1.375rem;
+    font-weight: 300;
+
+    margin-bottom: 15px;
+    &:nth-of-type(3) {
+      margin-bottom: 70px;
+    }
+  }
+
+  .resume {
+    margin-bottom: 70px;
+  }
+
+  .titleResume {
+    margin-bottom: 25px;
+  }
+
+  .download {
+    font-size: 1rem;
+    font-weight: 300;
+    text-transform: lowercase;
+    color: var(--color-muted);
+    vertical-align: 3px;
+    margin-left: 5px;
+  }
+
+  .bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .contacts {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+  .contact {
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--color-accent);
+  }
+
+  .link {
+    margin-right: 8px;
+  }
+
+  .copyright {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--color-muted);
+  }
+}

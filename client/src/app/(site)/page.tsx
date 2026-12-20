@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getCases } from '@/lib/api';
 import CasesShowcase from '@/components/home/CasesShowcase';
+import About from '@/components/home/About';
 
 export const metadata: Metadata = {
   title: 'Проекты',
@@ -13,6 +14,7 @@ export default async function CasesPage() {
   return (
     <main>
       <CasesShowcase cases={cases.map(({ slug, title, coverImage }) => ({ slug, title, coverImage }))} />
+      <About />
     </main>
   );
 }
