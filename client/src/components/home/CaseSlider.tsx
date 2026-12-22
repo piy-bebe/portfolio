@@ -90,7 +90,9 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
               <Link href={`/cases/${item.slug}`} className={styles.link}>
                 <span className={styles.number}>{String(i + 1).padStart(2, '0')}</span>
                 <span className={styles.title}>{item.title}</span>
-                <span className={styles.open}>[ открыть ]</span>
+                <div className={styles.wrapper}>
+                  <span className={styles.open}>[ открыть ]</span>
+                </div>
                 <span className={styles.cover}>
                   {item.coverImage && (
                     <Image

@@ -70,25 +70,40 @@
 // отступы и размеры текста по скрину на глаз
 .number {
   display: block;
-  color: #999;
+  color: #ffffff99;
+  font-weight: 300;
   font-size: 1rem;
+  margin-bottom: 5px;
 }
 
 .title,
 .open {
   display: block;
   overflow: hidden;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   text-overflow: ellipsis;
-  white-space: nowrap; // допущение: чтобы картинки не съезжали по высоте
+  white-space: nowrap;
+  font-weight: 300;
 }
 
 .title {
-  margin-top: 0.5rem;
+  margin-bottom: 20px;
 }
 
+.wrapper {
+  margin-bottom: 31px;
+}
 .open {
-  margin-top: 1rem;
+  display: inline;
+
+  transition:
+    word-spacing 0.2s,
+    background-color 0.2s;
+}
+
+.open:hover {
+  background-color: var(--color-accent);
+  word-spacing: 0.3em;
 }
 
 .cover {
