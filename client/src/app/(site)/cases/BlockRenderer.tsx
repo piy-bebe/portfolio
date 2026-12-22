@@ -5,7 +5,11 @@ import { getVideoEmbedUrl } from '@/lib/video';
 import styles from './BlockRenderer.module.scss';
 
 function Paragraphs({ text }: { text: string }) {
-  return text.split(/\n{2,}/).map((p, i) => <p key={i}>{p}</p>);
+  return text.split(/\n{2,}/).map((p, i) => (
+    <p className={styles.text} key={i}>
+      {p}
+    </p>
+  ));
 }
 
 function Picture({ src, alt }: { src: string; alt?: string }) {
