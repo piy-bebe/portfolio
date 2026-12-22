@@ -1,6 +1,6 @@
 import type { CaseFull, CaseListItem } from './types';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL;
+const API_URL = process.env.INTERNAL_API_URL ?? process.env.NEXT_PUBLIC_API_URL;
 
 async function request<T>(path: string): Promise<T | null> {
   const res = await fetch(`${API_URL}${path}`, { cache: 'no-store' });
