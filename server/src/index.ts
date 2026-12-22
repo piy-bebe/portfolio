@@ -10,7 +10,13 @@ import adminBlocksRouter from './routes/adminBlocks';
 import adminUploadsRouter from './routes/adminUploads';
 import { UPLOADS_DIR } from './lib/storage';
 
+for (const key of ['DATABASE_URL', 'JWT_SECRET', 'ADMIN_EMAIL', 'CLIENT_URL']) {
+  if (!process.env[key]) throw new Error(`Missing env var: ${key}`);
+}
+
 const app = express();
+app.set('trust proxy', 1);
+
 const port = Number(process.env.PORT) || 4000;
 
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));

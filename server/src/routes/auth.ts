@@ -40,10 +40,7 @@ authRouter.post('/login', loginLimiter, async (req, res) => {
     return res.status(401).json({ error: 'Неверный email или пароль' });
   }
 
-  const secret = process.env.JWT_SECRET;
-  if (!secret) throw new Error('JWT_SECRET is not set');
-
-  const token = jwt.sign({ sub: String(admin.id) }, secret, { expiresIn: '7d' });
+  const token = jwt.sign({ sub: String(admin.id) }, getJwtSecret(), { expiresIn: '7d' });
 
   res.cookie(COOKIE_NAME, token, {
     ...getCookieOptions(),
