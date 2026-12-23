@@ -3,6 +3,7 @@ import type { CaseBlock } from '@/lib/types';
 import { mediaUrl } from '@/lib/media';
 import { getVideoEmbedUrl } from '@/lib/video';
 import styles from './BlockRenderer.module.scss';
+import Gallery from './Gallery';
 
 function Paragraphs({ text }: { text: string }) {
   return text.split(/\n{2,}/).map((p, i) => (
@@ -63,13 +64,7 @@ function Block({ block }: { block: CaseBlock }) {
       );
 
     case 'gallery':
-      return (
-        <div className={styles.gallery}>
-          {block.data.images.map((img) => (
-            <Picture key={img.src} src={img.src} alt={img.alt} />
-          ))}
-        </div>
-      );
+      return <Gallery images={block.data.images} className={styles.gallery} imageClassName={styles.image} />;
 
     case 'video': {
       const embed = getVideoEmbedUrl(block.data.url);
