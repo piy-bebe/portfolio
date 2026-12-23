@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { getCase } from '@/lib/api';
 import BlockRenderer from '@/app/(site)/cases/BlockRenderer';
 import styles from './page.module.scss';
+import Image from 'next/image';
 
 const titleFont = Playfair_Display({ subsets: ['latin', 'cyrillic'] });
 
@@ -33,23 +34,27 @@ export default async function CasePage({ params }: Props) {
   const name = rest.length ? rest.join(' ') : first;
 
   return (
-    <main className={styles.page}>
-      <Link href="/" className={styles.back}>
-        на главную
-      </Link>
+    <>
+      <main className={styles.page}>
+        <h1 className={styles.title}>
+          {/* {type && <span className={styles.titleType}>{type} </span>} */}
+          <span className={styles.titleType}>Тип проекта</span>
+          <span className={`${styles.titleName} ${titleFont.className}`}>{name}</span>
+        </h1>
 
-      <h1 className={styles.title}>
-        {type && <span className={styles.titleType}>{type} </span>}
-        <span className={`${styles.titleName} ${titleFont.className}`}>{name}</span>
-      </h1>
-
-      <BlockRenderer blocks={item.blocks} />
-
+        <BlockRenderer blocks={item.blocks} />
+      </main>
       {item.nextCase && (
         <Link href={`/cases/${item.nextCase.slug}`} className={styles.next}>
-          следующий проект
+          <div className={styles.nextBlock}>
+            [ следующий проект{' '}
+            <span>
+              <Image className={styles.nextImg} src="/arrow.svg" width={13} height={14} alt="" />
+            </span>{' '}
+            ]
+          </div>
         </Link>
       )}
-    </main>
+    </>
   );
 }
