@@ -28,7 +28,7 @@ export default function About() {
             </a>
           </h2>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
-            <Image src="/resume.png" width={150} height={214} alt="Резюме (PDF)" />
+            <Image src="/resume.jpg" width={150} height={214} alt="Резюме (PDF)" quality={90} />
           </a>
         </div>
         <div className={styles.bottom}>
