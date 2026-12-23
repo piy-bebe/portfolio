@@ -10,7 +10,7 @@ router.use(requireAuth);
 
 const idSchema = z.coerce.number().int().positive();
 
-const VIDEO_HOSTS = ['youtube.com', 'youtu.be', 'rutube.ru', 'vk.com', 'vkvideo.ru'];
+const VIDEO_HOSTS = ['youtube.com', 'youtu.be', 'rutube.ru', 'vk.com', 'vk.ru', 'vkvideo.ru'];
 
 function isAllowedVideoUrl(value: string): boolean {
   try {
