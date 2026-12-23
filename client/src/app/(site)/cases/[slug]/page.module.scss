@@ -40,6 +40,10 @@
   background-color: #dddddd;
   height: 60px;
   margin-top: 150px;
+
+  @media (max-width: 768px) {
+    margin-top: 113px;
+  }
 }
 
 .nextImg {
@@ -50,4 +54,9 @@
   font-size: 1.25rem;
   font-weight: 300;
   color: #151515;
+
+  @media (max-width: 768px) {
+    font-size: 1.125rem;
+    margin-bottom: 20px;
+  }
 }
