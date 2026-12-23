@@ -1,7 +1,7 @@
 .page {
   max-width: 1415px;
   margin: 0 auto;
-  padding: 48px 24px 96px;
+  padding: 48px 24px 0;
 }
 
 .back {
@@ -13,4 +13,23 @@
   margin: 0 0 64px;
   font-size: 3rem;
   font-weight: 500;
+}
+
+.nextBlock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #dddddd;
+  height: 60px;
+  margin-top: 150px;
+}
+
+.nextImg {
+  margin: 0 4px;
+}
+
+.next {
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: #151515;
 }

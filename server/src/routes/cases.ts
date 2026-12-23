@@ -1,12 +1,15 @@
 import { Router } from 'express';
+import type { Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma';
 
 export const casesRouter = Router();
 
+const publicOrder: Prisma.CaseOrderByWithRelationInput[] = [{ order: 'asc' }, { id: 'asc' }];
+
 casesRouter.get('/', async (_req, res) => {
   const cases = await prisma.case.findMany({
     where: { isPublished: true },
-    orderBy: { order: 'asc' },
+    orderBy: publicOrder,
     select: {
       id: true,
       slug: true,
@@ -34,5 +37,15 @@ casesRouter.get('/:slug', async (req, res) => {
     return;
   }
 
-  res.json(found);
+  const published = await prisma.case.findMany({
+    where: { isPublished: true },
+    orderBy: publicOrder,
+    select: { slug: true, title: true },
+  });
+
+  const index = published.findIndex((item) => item.slug === found.slug);
+
+  const nextCase = published.length > 1 ? published[(index + 1) % published.length] : null;
+
+  res.json({ ...found, nextCase });
 });
