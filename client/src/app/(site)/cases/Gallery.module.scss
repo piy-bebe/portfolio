@@ -23,13 +23,14 @@
 }
 
 .viewer {
-  position: relative;
-  width: 100%;
   height: 100%;
+  overflow: auto;
 }
 
 .full {
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .close {
@@ -43,6 +44,7 @@
   cursor: pointer;
 }
 
+// не даём странице скроллиться под открытым окном
 :global(html):has(.dialog[open]) {
   overflow: hidden;
 }

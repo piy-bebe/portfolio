@@ -5,17 +5,19 @@ import Image from 'next/image';
 import { mediaUrl } from '@/lib/media';
 import styles from './Gallery.module.scss';
 
+type GalleryImage = { src: string; alt?: string };
+
 type Props = {
-  images: { src: string; alt?: string }[];
+  images: GalleryImage[];
   className: string;
   imageClassName: string;
 };
 
 export default function Gallery({ images, className, imageClassName }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [active, setActive] = useState<Props['images'][number] | null>(null);
+  const [active, setActive] = useState<GalleryImage | null>(null);
 
-  function open(image: Props['images'][number]) {
+  function open(image: GalleryImage) {
     setActive(image);
     dialogRef.current?.showModal();
   }
@@ -54,7 +56,14 @@ export default function Gallery({ images, className, imageClassName }: Props) {
         </button>
         {active && (
           <div className={styles.viewer}>
-            <Image className={styles.full} src={mediaUrl(active.src)} alt={active.alt ?? ''} fill sizes="100vw" />
+            <Image
+              className={styles.full}
+              src={mediaUrl(active.src)}
+              alt={active.alt ?? ''}
+              width={2000}
+              height={1250}
+              sizes="100vw"
+            />
           </div>
         )}
       </dialog>
