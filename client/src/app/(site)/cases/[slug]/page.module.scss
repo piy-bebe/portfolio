@@ -8,13 +8,32 @@
   display: inline-block;
   margin-bottom: 32px;
 }
-
 .title {
-  margin: 0 0 64px;
-  font-size: 3rem;
-  font-weight: 500;
+  margin: 80px 0;
+  text-align: center;
+  text-transform: uppercase;
 }
 
+.titleType {
+  display: block;
+  color: #555;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.titleName {
+  display: block;
+  color: #fff;
+  font-size: clamp(2.5rem, 8vw, 5.25rem);
+  font-weight: 300;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-shadow:
+    0 -6px 10px rgb(255 255 255 / 45%),
+    0 0 0px rgb(255 255 255 / 25%);
+}
 .nextBlock {
   display: flex;
   justify-content: center;
