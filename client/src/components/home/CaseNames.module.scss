@@ -1,5 +1,9 @@
 .section {
   padding: 88px var(--page-padding) 100px;
+
+  @media (max-width: 768px) {
+    padding: 96px 16px 120px;
+  }
 }
 
 .list {

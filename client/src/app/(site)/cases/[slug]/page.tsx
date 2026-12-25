@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Playfair_Display } from 'next/font/google';
+import { Noto_Serif_Display } from 'next/font/google';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getCase } from '@/lib/api';
@@ -7,7 +7,7 @@ import BlockRenderer from '@/app/(site)/cases/BlockRenderer';
 import styles from './page.module.scss';
 import Image from 'next/image';
 
-const titleFont = Playfair_Display({ subsets: ['latin', 'cyrillic'] });
+const titleFont = Noto_Serif_Display({ subsets: ['latin', 'cyrillic'] });
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,11 +45,7 @@ export default async function CasePage({ params }: Props) {
       {item.nextCase && (
         <Link href={`/cases/${item.nextCase.slug}`} className={styles.next}>
           <div className={styles.nextBlock}>
-            [ следующий проект{' '}
-            <span>
-              <Image className={styles.nextImg} src="/arrow.svg" width={13} height={14} alt="" />
-            </span>{' '}
-            ]
+            [ следующий проект <span className={styles.nextImg} aria-hidden="true" /> ]
           </div>
         </Link>
       )}

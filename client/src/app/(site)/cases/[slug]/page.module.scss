@@ -20,18 +20,23 @@
   font-family: Helvetica, sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
+  @media (max-width: 768px) {
+    font-size: 0.875rem;
+  }
 }
 
 .titleName {
   display: block;
   color: #fff;
-  font-size: clamp(2.5rem, 8vw, 5.25rem);
+  font-size: 4.5rem;
   font-weight: 500;
   line-height: 1.1;
   overflow-wrap: anywhere;
-  text-shadow:
-    0 -6px 10px rgb(255 255 255 / 45%),
-    0 0 0px rgb(255 255 255 / 25%);
+  text-shadow: 0px -4px 10px 0px #ffffff80;
+
+  @media (max-width: 768px) {
+    font-size: 2.375rem;
+  }
 }
 .nextBlock {
   display: flex;
@@ -40,14 +45,32 @@
   background-color: #dddddd;
   height: 60px;
   margin-top: 150px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  font-weight: 400;
 
   @media (max-width: 768px) {
     margin-top: 113px;
   }
 }
-
 .nextImg {
+  display: inline-block;
+  width: 13px;
+  height: 14px;
+  background-color: #000;
+  mask: url('/arrow.svg') center / contain no-repeat;
+  transition: background-color 0.2s;
   margin: 0 4px;
+}
+@media (hover: hover) {
+  .nextBlock:hover {
+    background-color: var(--color-accent);
+    color: white;
+  }
+  .nextBlock:hover .nextImg {
+    background-color: #fff;
+  }
 }
 
 .next {

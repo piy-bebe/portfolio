@@ -35,6 +35,10 @@
   &:active {
     cursor: grabbing;
   }
+
+  @media (max-width: 768px) {
+    padding-left: 16px;
+  }
 }
 
 .track {

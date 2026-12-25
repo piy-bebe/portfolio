@@ -3,14 +3,15 @@
   border: 0;
   background: none;
   font: inherit;
-  font-size: 1.125rem; // допущение: ~18px, сверь с Figma
+  font-size: 1rem;
   color: var(--color-muted);
   cursor: pointer;
   font-weight: 400;
 
+  transition: color 0.2s;
   &:hover,
   &:focus-visible {
-    color: var(--color-text-dark);
+    color: #5d5d5d;
   }
   @media (max-width: 768px) {
     font-size: 0.875rem;
