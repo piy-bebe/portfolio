@@ -38,7 +38,7 @@ export default async function CasePage({ params }: Props) {
       <main className={styles.page}>
         <h1 className={styles.title}>
           {/* {type && <span className={styles.titleType}>{type} </span>} */}
-          <span className={styles.titleType}>Тип проекта</span>
+          <span className={styles.titleType}>{item.role ?? ''}</span>
           <span className={`${styles.titleName} ${titleFont.className}`}>{name}</span>
         </h1>
 

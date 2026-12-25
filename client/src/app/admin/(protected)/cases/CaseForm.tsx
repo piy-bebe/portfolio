@@ -138,7 +138,7 @@ export default function CaseForm({ initial }: Props) {
         <input name="year" type="number" min={1990} max={2100} defaultValue={initial?.year ?? ''} />
       </label>
       <label>
-        Роль
+        Тип проекта
         <input name="role" maxLength={200} defaultValue={initial?.role ?? ''} />
       </label>
       <label>
