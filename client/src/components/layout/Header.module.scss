@@ -55,10 +55,20 @@
   .dot {
     transition: background-color 0.2s;
   }
-  &:hover .label {
+
+  @media (hover: hover) {
+    &:hover .label {
+      background-color: var(--color-accent);
+    }
+    &:hover .dot {
+      background-color: var(--color-text);
+    }
+  }
+
+  &:active .label {
     background-color: var(--color-accent);
   }
-  &:hover .dot {
+  &:active .dot {
     background-color: var(--color-text);
   }
 
