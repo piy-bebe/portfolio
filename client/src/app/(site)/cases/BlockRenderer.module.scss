@@ -86,27 +86,7 @@
 }
 
 .gallery {
-  column-count: 3;
-  column-gap: 16px;
-  column-fill: balance;
   margin-bottom: 50px;
-
-  > * {
-    display: inline-block;
-    width: 100%;
-    vertical-align: top;
-    break-inside: avoid;
-    margin-top: 0;
-    margin-bottom: 16px;
-  }
-
-  @media (max-width: 1024px) {
-    column-count: 2;
-  }
-
-  @media (max-width: 768px) {
-    column-count: 1;
-  }
 }
 
 .video {
