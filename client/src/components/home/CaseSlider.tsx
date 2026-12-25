@@ -87,24 +87,24 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
         <ul className={styles.track}>
           {cases.map((item, i) => (
             <li key={item.slug} className={`${styles.card} ${item.slug === activeSlug ? styles.active : ''}`}>
-              <Link href={`/cases/${item.slug}`} className={styles.link}>
-                <span className={styles.number}>{String(i + 1).padStart(2, '0')}</span>
-                <span className={styles.title}>{item.title}</span>
-                <div className={styles.wrapper}>
+              <span className={styles.number}>{String(i + 1).padStart(2, '0')}</span>
+              <span className={styles.title}>{item.title}</span>
+              <div className={styles.wrapper}>
+                <Link href={`/cases/${item.slug}`} className={styles.link}>
                   <span className={styles.open}>[ открыть ]</span>
-                </div>
-                <span className={styles.cover}>
-                  {item.coverImage && (
-                    <Image
-                      src={mediaUrl(item.coverImage)}
-                      alt=""
-                      fill
-                      sizes="(max-width: 768px) 80vw, 47vw"
-                      className={styles.image}
-                    />
-                  )}
-                </span>
-              </Link>
+                </Link>
+              </div>
+              <span className={styles.cover}>
+                {item.coverImage && (
+                  <Image
+                    src={mediaUrl(item.coverImage)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 80vw, 47vw"
+                    className={styles.image}
+                  />
+                )}
+              </span>
             </li>
           ))}
         </ul>

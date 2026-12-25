@@ -63,7 +63,7 @@
 }
 
 .link {
-  display: block;
+  display: inline;
   color: inherit;
 }
 
@@ -101,7 +101,14 @@
     background-color 0.2s;
 }
 
-.open:hover {
+@media (hover: hover) {
+  .open:hover {
+    background-color: var(--color-accent);
+    word-spacing: 0.3em;
+  }
+}
+
+.open:active {
   background-color: var(--color-accent);
   word-spacing: 0.3em;
 }
