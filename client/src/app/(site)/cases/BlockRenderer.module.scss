@@ -88,10 +88,15 @@
 .gallery {
   column-count: 3;
   column-gap: 16px;
+  column-fill: balance;
   margin-bottom: 50px;
 
   > * {
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
     break-inside: avoid;
+    margin-top: 0;
     margin-bottom: 16px;
   }
 
