@@ -71,7 +71,7 @@
 .number {
   display: block;
   color: #ffffff99;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 1rem;
   margin-bottom: 5px;
 }
@@ -83,7 +83,7 @@
   font-size: 1.375rem;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .title {
@@ -95,6 +95,7 @@
 }
 .open {
   display: inline;
+  font-weight: 400;
 
   transition:
     word-spacing 0.2s,

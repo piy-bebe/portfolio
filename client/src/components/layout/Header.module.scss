@@ -91,6 +91,7 @@
   border-bottom: 1px solid #d9d9d9;
   font-size: 1.375rem;
   transition: border-color 0.2s;
+  font-weight: 400;
 
   @media (max-width: 768px) {
     min-width: 0; // на мобильной линия по ширине текста
@@ -100,4 +101,5 @@
 
 .author {
   font-size: 1.125rem;
+  font-weight: 400;
 }
