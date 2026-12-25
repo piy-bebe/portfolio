@@ -94,17 +94,19 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
                   <span className={styles.open}>[ открыть ]</span>
                 </Link>
               </div>
-              <span className={styles.cover}>
-                {item.coverImage && (
-                  <Image
-                    src={mediaUrl(item.coverImage)}
-                    alt=""
-                    fill
-                    sizes="(max-width: 768px) 80vw, 47vw"
-                    className={styles.image}
-                  />
-                )}
-              </span>
+              <Link href={`/cases/${item.slug}`} className={styles.link}>
+                <span className={styles.cover}>
+                  {item.coverImage && (
+                    <Image
+                      src={mediaUrl(item.coverImage)}
+                      alt=""
+                      fill
+                      sizes="(max-width: 768px) 80vw, 47vw"
+                      className={styles.image}
+                    />
+                  )}
+                </span>
+              </Link>
             </li>
           ))}
         </ul>
