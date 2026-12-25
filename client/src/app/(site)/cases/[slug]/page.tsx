@@ -30,14 +30,12 @@ export default async function CasePage({ params }: Props) {
   if (!item) notFound();
 
   const [first, ...rest] = item.title.trim().split(/\s+/);
-  const type = rest.length ? first : null;
   const name = rest.length ? rest.join(' ') : first;
 
   return (
     <>
       <main className={styles.page}>
         <h1 className={styles.title}>
-          {/* {type && <span className={styles.titleType}>{type} </span>} */}
           <span className={styles.titleType}>{item.role ?? ''}</span>
           <span className={`${styles.titleName} ${titleFont.className}`}>{name}</span>
         </h1>
