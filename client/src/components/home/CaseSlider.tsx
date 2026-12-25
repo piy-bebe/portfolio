@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, type PointerEvent } from 'react';
 import { mediaUrl } from '@/lib/media';
 import styles from './CaseSlider.module.scss';
+import { useEdgeScroll } from './useEdgeScroll';
 
 export type ShowcaseCase = {
   slug: string;
@@ -20,6 +21,7 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const rulerRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, moved: false, startX: 0, startScroll: 0 });
+  const edge = useEdgeScroll(scrollerRef);
 
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -33,6 +35,7 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
   }, [activeSlug, cases]);
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    edge.stop();
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     const scroller = scrollerRef.current;
     if (!scroller) return;
@@ -45,6 +48,7 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
   }
 
   function onPointerMove(e: PointerEvent<HTMLDivElement>) {
+    edge.update(e);
     const d = drag.current;
     const scroller = scrollerRef.current;
     if (!d.active || !scroller) return;
@@ -71,6 +75,7 @@ export default function CaseSlider({ cases, activeSlug }: Props) {
       <div ref={rulerRef} className={styles.ruler} aria-hidden="true" />
       <div
         ref={scrollerRef}
+        onPointerLeave={edge.stop}
         className={styles.scroller}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
