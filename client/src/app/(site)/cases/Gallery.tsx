@@ -13,11 +13,19 @@ type Props = {
   imageClassName: string;
 };
 
+const MOBILE_STEP = 2;
+
 export default function Gallery({ images, className, imageClassName }: Props) {
   const [active, setActive] = useState<GalleryImage | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [ratios, setRatios] = useState<Record<string, number>>({});
   const [columnCount, setColumnCount] = useState(3);
+
+  const [visibleCount, setVisibleCount] = useState(MOBILE_STEP);
+
+  const isMobile = columnCount === 1;
+  const shownImages = isMobile ? images.slice(0, visibleCount) : images;
+  const hasMore = isMobile && visibleCount < images.length;
 
   useEffect(() => {
     const desktop = window.matchMedia('(max-width: 1024px)');
@@ -42,7 +50,7 @@ export default function Gallery({ images, className, imageClassName }: Props) {
 
   const heights = Array(columnCount).fill(0);
 
-  images.forEach((img) => {
+  shownImages.forEach((img) => {
     const ratio = ratios[img.src] ?? 1.6;
     const estimatedHeight = 1 / ratio;
 
@@ -99,6 +107,29 @@ export default function Gallery({ images, className, imageClassName }: Props) {
                 />
               </button>
             ))}
+            {hasMore && (
+              <button
+                type="button"
+                className={styles.more}
+                onClick={() => setVisibleCount((count) => count + MOBILE_STEP)}
+                aria-label="Показать ещё фото"
+              >
+                <svg
+                  className={styles.chevron}
+                  width="51"
+                  height="16"
+                  viewBox="0 0 51 16"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M0.245117 1.4209C0.840999 0.175847 2.33377 -0.350318 3.5791 0.245117L25.5 10.7285L47.4209 0.245117C48.6662 -0.350473 50.1589 0.175878 50.7549 1.4209C51.3505 2.6663 50.8243 4.15899 49.5791 4.75488L26.5791 15.7549C25.897 16.0811 25.103 16.0811 24.4209 15.7549L1.4209 4.75488C0.175878 4.15891 -0.350473 2.66622 0.245117 1.4209Z"
+                    fill="black"
+                    fillOpacity="0.6"
+                  />
+                </svg>
+              </button>
+            )}
           </div>
         ))}
       </div>

@@ -36,6 +36,7 @@
 }
 
 .gallery {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
@@ -67,4 +68,34 @@
   border: 0;
   background: none;
   cursor: zoom-in;
+}
+
+.more {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 340px; // допущение: высота размытой зоны
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    // плавный переход от чёткого к размытому
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 90%);
+    mask-image: linear-gradient(to bottom, transparent, #000 90%);
+  }
+}
+
+.chevron {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
 }
