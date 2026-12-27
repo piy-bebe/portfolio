@@ -17,6 +17,13 @@ const caseFields = z.object({
     .max(100)
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Только латиница, цифры и дефисы'),
   title: z.string().trim().min(1).max(200),
+  shortName: z
+    .string()
+    .trim()
+    .max(60)
+    .transform((value) => value || null)
+    .nullable()
+    .optional(),
   shortDescription: z.string().trim().min(1).max(500),
   coverImage: uploadPathSchema.nullable().optional(),
   year: z.number().int().min(1990).max(2100).nullable().optional(),
@@ -47,6 +54,7 @@ const listSelect = {
   id: true,
   slug: true,
   title: true,
+  shortName: true,
   shortDescription: true,
   coverImage: true,
   year: true,

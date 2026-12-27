@@ -14,6 +14,7 @@ casesRouter.get('/', async (_req, res) => {
       id: true,
       slug: true,
       title: true,
+      shortName: true,
       shortDescription: true,
       coverImage: true,
       year: true,
