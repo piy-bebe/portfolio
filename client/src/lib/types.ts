@@ -2,6 +2,7 @@ export type CaseListItem = {
   id: number;
   slug: string;
   title: string;
+  shortName: string | null;
   shortDescription: string;
   coverImage: string | null;
   year: number | null;
