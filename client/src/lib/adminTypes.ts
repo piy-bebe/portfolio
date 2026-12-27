@@ -12,6 +12,7 @@ export type AdminCaseDetails = {
   id: number;
   slug: string;
   title: string;
+  shortName: string | null;
   shortDescription: string;
   year: number | null;
   role: string | null;

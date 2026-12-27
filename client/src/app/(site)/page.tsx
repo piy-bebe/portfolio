@@ -15,7 +15,9 @@ export default async function CasesPage() {
   return (
     <main>
       <h1 className={styles.visuallyHidden}>Егор Алеев — дизайнер интерфейсов. Портфолио проектов</h1>
-      <CasesShowcase cases={cases.map(({ slug, title, coverImage }) => ({ slug, title, coverImage }))} />
+      <CasesShowcase
+        cases={cases.map(({ slug, title, shortName, coverImage }) => ({ slug, title, shortName, coverImage }))}
+      />
       <About />
     </main>
   );

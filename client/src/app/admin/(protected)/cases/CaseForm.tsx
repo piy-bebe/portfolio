@@ -49,6 +49,7 @@ export default function CaseForm({ initial }: Props) {
     const payload = {
       slug: String(form.get('slug') ?? ''),
       title: String(form.get('title') ?? ''),
+      shortName: String(form.get('shortName') ?? ''),
       shortDescription: String(form.get('shortDescription') ?? ''),
       coverImage,
       year: yearRaw === '' ? null : Number(yearRaw),
@@ -90,6 +91,10 @@ export default function CaseForm({ initial }: Props) {
       <label>
         Название
         <input name="title" required maxLength={200} defaultValue={initial?.title} />
+      </label>
+      <label>
+        Короткое название
+        <input name="shortName" maxLength={60} defaultValue={initial?.shortName ?? ''} />
       </label>
       <label>
         Slug (латиница, цифры, дефисы)

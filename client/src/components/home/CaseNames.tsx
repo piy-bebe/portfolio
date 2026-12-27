@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import styles from './CaseNames.module.scss';
 
-type CaseName = { slug: string; title: string };
+type CaseName = { slug: string; title: string; shortName: string | null };
 
 type Props = {
   cases: CaseName[];
@@ -22,7 +22,7 @@ export default function CaseNames({ cases, onActivate }: Props) {
               onMouseEnter={() => onActivate?.(item.slug)}
               onFocus={() => onActivate?.(item.slug)}
             >
-              {item.title}
+              {item.shortName || item.title}
               {i < cases.length - 1 && ','}
             </Link>{' '}
           </li>

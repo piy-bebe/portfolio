@@ -10,6 +10,7 @@ import { useEdgeScroll } from './useEdgeScroll';
 export type ShowcaseCase = {
   slug: string;
   title: string;
+  shortName: string | null;
   coverImage: string | null;
 };
 
